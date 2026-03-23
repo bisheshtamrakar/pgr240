@@ -5,194 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Beauty Company</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
 
-body{
-    font-family:'Poppins', Arial, sans-serif;
-    background:linear-gradient(180deg,#f9fbe7,#ffffff);
-    color:#333;
-}
-
-.header{
-    background:linear-gradient(135deg,#e8f5e9,#c8e6c9);
-    padding:25px 50px;
-    box-shadow:0 4px 15px rgba(0,0,0,0.08);
-}
-
-.head h1{
-    font-size:60px;
-    color:#1b5e20;
-}
-
-.head p{
-    font-size:18px;
-    color:#2e7d32;
-}
-
-.search input{
-    border-radius:30px;
-    padding:10px;
-    border:1px solid #c8e6c9;
-}
-
-
-
-.navbar{
-    gap:10px;
-}
-
-.navbar a{
-    text-decoration:none;
-    font-weight:600;
-    color:#2e7d32;
-    padding:6px 10px;
-    border-radius:6px;
-    transition:0.3s;
-    font-size: 25px;
-    align-items: center;
-}
-
-.navbar a:hover{
-    background:#2e7d32;
-    color:white;
-}
-
-
-.product-section{
-    padding:50px 0;
-}
-
-
-
-.product-card{
-    background:white;
-    padding:20px;
-    border-radius:18px;
-    box-shadow:0 10px 25px rgba(0,0,0,0.08);
-    height:100%;
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-    transition:0.3s;
-}
-
-.product-card:hover{
-    transform:translateY(-6px);
-    box-shadow:0 18px 40px rgba(0,0,0,0.15);
-}
-.product-card img{
-    max-height:220px;
-    width:auto;
-    max-width:100%;
-    margin:auto;
-    display:block;
-    object-fit:contain;
-    margin-bottom:15px;
-}
-
-.product-card p{
-    font-weight:600;
-    color:#2e7d32;
-}
-
-
-button{
-    padding:12px;
-    border-radius:25px;
-    border:none;
-    background:#2e7d32;
-    color:white;
-    font-weight:600;
-    transition:0.3s;
-}
-
-button:hover{
-    background:#1b5e20;
-}
-
-.footer{
-    background:linear-gradient(135deg,#e8f5e9,#c8e6c9);
-    padding:20px;
-    margin-top:60px;
-    color:#1b5e20;
-}
-
-.social-icons img{
-    height:24px;
-    margin:10px;
-}
-
-#menu-toggle{
-    display:none;
-}
-
-.hamburger{
-    display:none;
-    font-size:28px;
-    cursor:pointer;
-    color:#2e7d32;
-}
-
-@media(max-width:768px){
-
-    .header{
-        padding:20px;
-    }
-
-    .head h1{
-        font-size:32px;
-    }
-
-    .head p{
-        font-size:14px;
-    }
-
-    .search input{
-        font-size:14px;
-    }
-
-    .nav-menu{
-        display:none;
-        flex-direction:column;
-        background:white;
-        position:absolute;
-        right:20px;
-        top:120px;
-        padding:15px;
-        border-radius:10px;
-        box-shadow:0 5px 20px rgba(0,0,0,0.2);
-    }
-
-    #menu-toggle:checked + .hamburger + .nav-menu{
-        display:flex;
-    }
-
-    .hamburger{
-        display:block;
-        margin:auto;
-    }
-
-    .navbar a{
-        font-size:15px;
-        padding:8px;
-    }
-
-    .offer-title{
-        font-size:20px;
-    }
-
-    .product-card img{
-        max-height:170px;
-    }
-
-}
-    </style>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 
 <body>
@@ -219,6 +33,7 @@ button:hover{
     <a href="aboutus.html">About Us |</a>
     <a href="pagination.html">Our Products |</a>
     <a href="contact.html">Contact Us |</a>
+    <a href="${pageContext.request.contextPath}/register">Register Now |</a>
 </nav>
 
     </header>
@@ -230,6 +45,7 @@ button:hover{
         <p style="font-size: 20px;">
             At Beauty Company, we believe that beauty is more than skin deep.
         </p>
+         <a href="${pageContext.request.contextPath}/UserSignup">User Register Now </a>
     </section>
 
     <h1 class="text-center offer-title">Get upto 20% off on every product</h1>
