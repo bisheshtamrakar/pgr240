@@ -4,6 +4,15 @@ public class SignUp {
 
     private String username;
     private String password;
+    private Long id;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public SignUp() {
     }

@@ -11,7 +11,7 @@
 <body>
     <div class="card">
         <h1>User Login form</h1>
-        <form action="${pageContext.request.contextPath}/signup" method="post">
+        <form action="${pageContext.request.contextPath}/welcome" method="post">
             <label for="username">Name</label>
             <input type="text" id="username" name="username" required>
 

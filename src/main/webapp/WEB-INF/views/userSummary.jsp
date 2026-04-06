@@ -29,7 +29,7 @@
                 <td>${user.position}</td>
             </tr>
         </table>
-        <a class="back-link" href="${pageContext.request.contextPath}/register">Register Another Employee</a>
+        <a class="back-link" href="${pageContext.request.contextPath}/UserSignup">Register Another User</a>
     </div>
 </body>
 </html>
