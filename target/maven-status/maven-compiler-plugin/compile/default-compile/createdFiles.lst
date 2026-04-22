@@ -1,4 +1,3 @@
-com\example\controller\userController.class
 com\example\controller\AuthController.class
 com\example\controller\LoginController.class
 com\example\controller\LogoutController.class
@@ -16,7 +15,6 @@ com\example\model\SignUp.class
 com\example\service\UserService.class
 com\example\dao\UserDAO.class
 com\example\model\User.class
-com\example\controller\UserApiController.class
 com\example\dao\EmployeeDAO.class
 com\example\dto\UserDTO.class
 com\example\security\SessionAuthInterceptor.class
