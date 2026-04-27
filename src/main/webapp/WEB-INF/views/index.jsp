@@ -45,7 +45,7 @@
         <p style="font-size: 20px;">
             At Beauty Company, we believe that beauty is more than skin deep.
         </p>
-         <a href="${pageContext.request.contextPath}/UserSignup">User Register Now </a>
+         <a href="${pageContext.request.contextPath}/signup">User Register Now </a>
     </section>
 
     <h1 class="text-center offer-title">Get upto 20% off on every product</h1>

@@ -5,22 +5,22 @@
                              https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
          version="6.0">
 
-    <!-- Register the DispatcherServlet (Spring's Front Controller) -->
     <servlet>
         <servlet-name>dispatcher</servlet-name>
         <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
-
-        <!-- Tell Spring where to find its configuration file -->
         <init-param>
             <param-name>contextConfigLocation</param-name>
             <param-value>/WEB-INF/dispatcher-servlet.xml</param-value>
         </init-param>
-
-        <!-- Load this servlet when the server starts (not on first request) -->
         <load-on-startup>1</load-on-startup>
+        <!-- Enable multipart file uploads -->
+        <multipart-config>
+            <max-file-size>5242880</max-file-size>       <!-- 5 MB per file -->
+            <max-request-size>10485760</max-request-size> <!-- 10 MB per request -->
+            <file-size-threshold>0</file-size-threshold>
+        </multipart-config>
     </servlet>
 
-    <!-- Map ALL URL patterns to the DispatcherServlet -->
     <servlet-mapping>
         <servlet-name>dispatcher</servlet-name>
         <url-pattern>/</url-pattern>

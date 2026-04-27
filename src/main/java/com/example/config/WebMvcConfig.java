@@ -18,13 +18,18 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-
-        // Protect employee form — must be logged in via session (checks "loggedInUser")
+        // Protect UI pages - must be logged in via session
         registry.addInterceptor(sessionAuthInterceptor)
-                .addPathPatterns("/register", "/register/**")
+                .addPathPatterns(
+                        "/dashboard",
+                        "/register",
+                        "/register/**",
+                        "/products",
+                        "/products/**"
+                )
                 .excludePathPatterns("/login", "/logout", "/signup");
 
-        // Protect API endpoints — checks jwtToken in session
+        // Protect API endpoints - checks jwtToken in session
         registry.addInterceptor(sessionInterceptor)
                 .addPathPatterns("/api/**")
                 .excludePathPatterns("/api/auth/**");

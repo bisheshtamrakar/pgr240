@@ -8,6 +8,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+/**
+ * Handles login page and form submission.
+ * After successful login, redirects to /dashboard where user picks Employee or Product.
+ */
 @Controller
 public class LoginController {
 
@@ -24,8 +28,8 @@ public class LoginController {
 
     @PostMapping("/login")
     public String handleLogin(
-            @RequestParam("username") String username,  // ✅ explicit name
-            @RequestParam("password") String password,  // ✅ explicit name
+            @RequestParam("username") String username,
+            @RequestParam("password") String password,
             HttpSession session,
             Model model) {
 
@@ -34,7 +38,7 @@ public class LoginController {
             String token = jwtUtil.generateToken(username);
             session.setAttribute("jwtToken", token);
             session.setAttribute("loggedInUser", username);
-            return "redirect:/register";
+            return "redirect:/dashboard";  // Go to dashboard instead of /register
         }
 
         model.addAttribute("error", "Invalid username or password");

@@ -2,8 +2,10 @@ package com.example.controller;
 
 import com.example.model.SignUp;
 import com.example.model.User;
-import com.example.service.UserService;
+import com.example.security.JwtUtil;
 import com.example.service.LoginService;
+import com.example.service.UserService;
+import jakarta.servlet.http.HttpSession;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,6 +31,9 @@ public class SignUpController {
     @Autowired
     private LoginService loginService;
 
+    @Autowired
+    private JwtUtil jwtUtil;
+
     @GetMapping("/home")
     public String index() {
         return "index";
@@ -40,12 +45,26 @@ public class SignUpController {
         return "signUpform";
     }
 
-    @PostMapping("/signup")
-    public String registerUser(@ModelAttribute("user") SignUp user, Model model) {
+    /**
+     * Register user and automatically log them in — no need to enter credentials twice.
+     * After signup, user goes straight to the dashboard.
+     */
+    @PostMapping("/UserSignup")
+    public String registerUser(
+            @ModelAttribute("user") SignUp user,
+            Model model,
+            HttpSession session) {
         try {
-            userService.registerUser(user);
-            model.addAttribute("error", "Registration successful! Please login.");
-            return "hello";
+            SignUp saved = userService.registerUser(user);
+
+            // Auto-login: generate JWT and set session attributes
+            String token = jwtUtil.generateToken(saved.getUsername());
+            session.setAttribute("jwtToken", token);
+            session.setAttribute("loggedInUser", saved.getUsername());
+
+            logger.info("User registered and auto-logged in: {}", saved.getUsername());
+            return "redirect:/dashboard";
+
         } catch (Exception e) {
             logger.error("Error registering user: {}", e.getMessage(), e);
             model.addAttribute("errorMessage", e.getMessage());
@@ -55,10 +74,10 @@ public class SignUpController {
 
     @PostMapping("/userSummary")
     public String userSummary(
-            @RequestParam("name") String name,              // ✅ explicit name
-            @RequestParam("email") String email,            // ✅ explicit name
-            @RequestParam("contactNumber") String contactNumber, // ✅ explicit name
-            @RequestParam("position") String position,      // ✅ explicit name
+            @RequestParam("name") String name,
+            @RequestParam("email") String email,
+            @RequestParam("contactNumber") String contactNumber,
+            @RequestParam("position") String position,
             Model model) {
         User user = loginService.registerUser(name, email, contactNumber, position);
         model.addAttribute("user", user);

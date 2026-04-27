@@ -15,7 +15,7 @@
             <div style="color:red; margin-bottom:10px;">${errorMessage}</div>
         <% } %>
 
-        <form action="${pageContext.request.contextPath}/signup" method="post">
+        <form action="${pageContext.request.contextPath}/UserSignup" method="post">
             <label for="username">Username</label>
             <input type="text" id="username" name="username" required>
 
